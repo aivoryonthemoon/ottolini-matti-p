@@ -9,7 +9,8 @@ Aprire `dist/index.html` in Brave, oppure eseguire `npm run dev` e visitare http
 Gli MP3, i cinque PDF e il loro ZIP sono inclusi nel repository. I due WAV originali sono allegati alla release `v1.0.0`. Dopo il clone, scaricarli nella posizione prevista dai pulsanti del sito:
 
 ```sh
-gh release download v1.0.0 --repo aivoryonthemoon/ottolini-matti-p --pattern '*.wav' --dir dist/files
+gh release download v1.0.0 --repo aivoryonthemoon/ottolini-matti-p --pattern 'M.P.PIANO.E.CORNO.wav' --output 'dist/files/M.P. PIANO E CORNO.wav'
+gh release download v1.0.0 --repo aivoryonthemoon/ottolini-matti-p --pattern 'M.P.PIANO.SOLO.wav' --output 'dist/files/M.P. PIANO SOLO.wav'
 ```
 
 Il repository è privato; occorre un account GitHub autorizzato per scaricare gli allegati. Non è stato attivato GitHub Pages.
