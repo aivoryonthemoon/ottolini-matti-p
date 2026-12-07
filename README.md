@@ -1,0 +1,24 @@
+# Matti P. — Mauro Ottolini
+
+Sito per musicisti: due versioni audio (piano e corno, piano solo), cinque spartiti leggibili nella pagina, zoom e download. Copertina fornita da Lorenzo, con Mauro Ottolini al trombone. Crediti e dedica ripresi dalla partitura.
+
+## Aprire il sito
+
+Aprire `dist/index.html` in Brave, oppure eseguire `npm run dev` e visitare http://127.0.0.1:5193. Non servono dipendenze npm.
+
+Gli MP3, i cinque PDF e il loro ZIP sono inclusi nel repository. I due WAV originali sono allegati alla release `v1.0.0`. Dopo il clone, scaricarli nella posizione prevista dai pulsanti del sito:
+
+```sh
+gh release download v1.0.0 --repo aivoryonthemoon/ottolini-matti-p --pattern '*.wav' --dir dist/files
+```
+
+Il repository è privato; occorre un account GitHub autorizzato per scaricare gli allegati. Non è stato attivato GitHub Pages.
+
+## Modifiche
+
+- `dist/style.css`: stile e disposizione.
+- `dist/app.js`: ascolto, scelta dello spartito e zoom.
+- `render.py`: genera HTML e indice degli spartiti; `python3 render.py` riutilizza le pagine già renderizzate.
+- `build.py`: rigenera i file derivati. Richiede Python 3, FFmpeg e Poppler (`pdftoppm`). Prima recuperare i WAV dalla release, poi eseguire `python3 build.py`; oppure indicare una cartella sorgente con `--source`.
+
+Lo spartito scorre manualmente. Nessuna sincronizzazione automatica o evidenziazione delle note.

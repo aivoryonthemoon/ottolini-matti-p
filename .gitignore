@@ -1,0 +1,13 @@
+# Local environment and historical work
+.venv/
+analysis/
+backups/
+.DS_Store
+__pycache__/
+# Original WAV files are attached to the GitHub release
+dist/files/*.wav
+# Retired synchronization and unused artwork
+dist/sync-ui.js
+dist/assets/note-sync.js
+dist/assets/mauro.jpg
+dist/assets/score.png
