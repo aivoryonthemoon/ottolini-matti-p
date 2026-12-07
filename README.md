@@ -13,7 +13,7 @@ gh release download v1.0.0 --repo aivoryonthemoon/ottolini-matti-p --pattern 'M.
 gh release download v1.0.0 --repo aivoryonthemoon/ottolini-matti-p --pattern 'M.P.PIANO.SOLO.wav' --output 'dist/files/M.P. PIANO SOLO.wav'
 ```
 
-Il repository e gli allegati della release sono pubblici. Non è stato attivato GitHub Pages.
+Il repository e gli allegati della release sono pubblici. Sito online: https://aivoryonthemoon.github.io/ottolini-matti-p/
 
 ## Modifiche
 
