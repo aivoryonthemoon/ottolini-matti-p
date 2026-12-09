@@ -25,7 +25,7 @@ const scores=window.SCORE_PARTS||[];
 const select=document.querySelector('#score-select'),pages=document.querySelector('#score-pages');
 let readerZoom=100,opener;
 const setZoom=delta=>{readerZoom=Math.max(70,Math.min(180,readerZoom+delta));pages.style.setProperty('--score-width',`${readerZoom}%`);pages.style.setProperty('--zoom-factor',readerZoom/100);document.querySelector('#zoom-out').disabled=readerZoom===70;document.querySelector('#zoom-in').disabled=readerZoom===180};
-scores.forEach((score,i)=>{const option=document.createElement('option');option.value=i;option.textContent=score.title;select.append(option)});
+
 function showScore(index){
  const score=scores[index];if(!score)return;
  select.value=index;pages.replaceChildren();
@@ -36,4 +36,22 @@ function showScore(index){
 select.addEventListener('change',()=>showScore(Number(select.value)));
 document.querySelector('#zoom-in').addEventListener('click',()=>setZoom(15));
 document.querySelector('#zoom-out').addEventListener('click',()=>setZoom(-15));
-showScore(0);
+const songs={
+ matti:{title:'Matti <em>P.</em>',dedication:'Dedicato a Matti Pellonpää',author:'Musica di Mauro Ottolini',note:''},
+ buster:{title:'Buster<br><em>Keaton Blues</em>',dedication:'Dedicato al Gomalan Brass Quintet',author:'Mauro Ottolini · Stefano Caniato',note:'Quintetto d’ottoni · Tromba 1, tromba 2, corno in Fa, trombone e tuba.'},
+ noche:{title:'Noche<br><em>de Rumba</em>',dedication:'Per quintetto d’ottoni',author:'Musica di Mauro Ottolini',note:'Parte disponibile: corno in Fa · 2 pagine.'}
+};
+const video=document.querySelector('#video-frame');
+function resetVideo(){video.replaceChildren();const button=document.createElement('button');button.type='button';button.textContent='Riproduci il video';button.addEventListener('click',()=>{tracks.forEach(t=>t.pause());const iframe=document.createElement('iframe');iframe.src='https://www.youtube-nocookie.com/embed/bQ_vUzxADrA?autoplay=1';iframe.title='Buster Keaton Blues — ascolto YouTube';iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';video.replaceChildren(iframe)});video.append(button)}
+function chooseSong(id){
+ tracks.forEach(t=>t.pause());resetVideo();const song=songs[id];
+ document.querySelector('h1').innerHTML=song.title;document.querySelector('h1').classList.toggle('long-title',id!=='matti');
+ document.querySelector('.dedication').textContent=song.dedication;document.querySelector('.author').textContent=song.author;
+ document.querySelector('#ascolta').hidden=id!=='matti';document.querySelector('#track-credit').hidden=id!=='matti';document.querySelector('#video-listening').hidden=id!=='buster';
+ const note=document.querySelector('#song-note');note.textContent=song.note;note.hidden=!song.note;
+ document.querySelectorAll('[data-song]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.song===id)));
+ select.replaceChildren();scores.forEach((score,i)=>{if(score.song!==id)return;const option=document.createElement('option');option.value=i;option.textContent=score.title;select.append(option)});
+ showScore(Number(select.value));const download=document.querySelector('.all-download');download.hidden=id==='noche';download.href=id==='matti'?'files/Matti-P-spartiti.zip':'files/Buster-Keaton-Blues-completo.pdf';download.textContent=id==='matti'?'Scarica tutti gli spartiti di Matti P.':'Scarica tutte le parti di Buster Keaton Blues';
+}
+document.querySelectorAll('[data-song]').forEach(b=>b.addEventListener('click',()=>chooseSong(b.dataset.song)));
+chooseSong('matti');

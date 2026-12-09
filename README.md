@@ -23,3 +23,12 @@ Il repository e gli allegati della release sono pubblici. Sito online: https://a
 - `build.py`: rigenera i file derivati. Richiede Python 3, FFmpeg e Poppler (`pdftoppm`). Prima recuperare i WAV dalla release, poi eseguire `python3 build.py`; oppure indicare una cartella sorgente con `--source`.
 
 Lo spartito scorre manualmente. Nessuna sincronizzazione automatica o evidenziazione delle note.
+
+## Repertorio aggiunto
+
+- Buster Keaton Blues: PDF originale di 15 pagine e cinque parti separate, con ascolto YouTube indicato da Mauro. Crediti riportati sul PDF: Mauro Ottolini e Stefano Caniato.
+- Noche de Rumba: parte di corno in Fa, due pagine.
+- Presentazione di Mauro e crediti della registrazione di Matti P.: Giulio Scaramella al pianoforte, Nilo Caracristi al corno in Fa.
+
+`prepare_repertoire.py` rigenera le nuove anteprime e `repertoire.json` usando PyMuPDF. Gli originali sono già in `dist/files`; i percorsi Desktop sono solo un fallback per la prima importazione. Poi eseguire `python3 render.py`.
+Il logo Marco Pierobon non è incluso, come richiesto.
