@@ -22,18 +22,26 @@ tracks.forEach(track=>{
  track.hidden=true;
 });
 const scores=window.SCORE_PARTS||[];
-const select=document.querySelector('#score-select'),pages=document.querySelector('#score-pages');
+const scoreOptions=document.querySelector('#score-options'),pages=document.querySelector('#score-pages');
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+const scrollScores=direction=>scoreOptions.scrollBy({left:direction*scoreOptions.clientWidth*.75,behavior:reducedMotion.matches?'instant':'smooth'});
+document.querySelector('#scores-prev').addEventListener('click',()=>scrollScores(-1));
+document.querySelector('#scores-next').addEventListener('click',()=>scrollScores(1));
+function updateScoreArrows(){document.querySelector('#scores-prev').disabled=scoreOptions.scrollLeft<=1;document.querySelector('#scores-next').disabled=scoreOptions.scrollLeft+scoreOptions.clientWidth>=scoreOptions.scrollWidth-1}
+scoreOptions.addEventListener('scroll',updateScoreArrows,{passive:true});
+new ResizeObserver(updateScoreArrows).observe(scoreOptions);
 let readerZoom=100,opener;
 const setZoom=delta=>{readerZoom=Math.max(70,Math.min(180,readerZoom+delta));pages.style.setProperty('--score-width',`${readerZoom}%`);pages.style.setProperty('--zoom-factor',readerZoom/100);document.querySelector('#zoom-out').disabled=readerZoom===70;document.querySelector('#zoom-in').disabled=readerZoom===180};
 
 function showScore(index){
  const score=scores[index];if(!score)return;
- select.value=index;pages.replaceChildren();
+ scoreOptions.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.score)===index)));
+ document.querySelector('#current-score').textContent=score.title;pages.replaceChildren();
  score.pages.forEach((src,i)=>{const figure=document.createElement('figure');figure.className='reader-page';const img=document.createElement('img');img.src=src;img.alt=`${score.title}, pagina ${i+1} di ${score.pages.length}`;img.loading=i===0?'eager':'lazy';img.width=1273;img.height=1800;const caption=document.createElement('figcaption');caption.textContent=`${i+1} / ${score.pages.length}`;const sheet=document.createElement('div');sheet.className='score-sheet';sheet.append(img);figure.append(sheet,caption);pages.append(figure)});
  document.querySelector('#reader-download').href=score.pdf;
  readerZoom=100;setZoom(0);pages.scrollTop=0;pages.scrollLeft=0;
 }
-select.addEventListener('change',()=>showScore(Number(select.value)));
+
 document.querySelector('#zoom-in').addEventListener('click',()=>setZoom(15));
 document.querySelector('#zoom-out').addEventListener('click',()=>setZoom(-15));
 const songs={
@@ -50,8 +58,8 @@ function chooseSong(id){
  document.querySelector('#ascolta').hidden=id!=='matti';document.querySelector('#track-credit').hidden=id!=='matti';document.querySelector('#video-listening').hidden=id!=='buster';
  const note=document.querySelector('#song-note');note.textContent=song.note;note.hidden=!song.note;
  document.querySelectorAll('[data-song]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.song===id)));
- select.replaceChildren();scores.forEach((score,i)=>{if(score.song!==id)return;const option=document.createElement('option');option.value=i;option.textContent=score.title;select.append(option)});
- showScore(Number(select.value));const download=document.querySelector('.all-download');download.hidden=id==='noche';download.href=id==='matti'?'files/Matti-P-spartiti.zip':'files/Buster-Keaton-Blues-completo.pdf';download.textContent=id==='matti'?'Scarica tutti gli spartiti di Matti P.':'Scarica tutte le parti di Buster Keaton Blues';
+ scoreOptions.replaceChildren();scores.forEach((score,i)=>{if(score.song!==id)return;const button=document.createElement('button');button.type='button';button.dataset.score=i;button.textContent=score.title;button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>{showScore(i);const left=button.offsetLeft-(scoreOptions.clientWidth-button.offsetWidth)/2;scoreOptions.scrollTo({left,behavior:reducedMotion.matches?'instant':'smooth'})});scoreOptions.append(button)});
+ scoreOptions.scrollLeft=0;updateScoreArrows();showScore(scores.findIndex(score=>score.song===id));const download=document.querySelector('.all-download');download.hidden=id==='noche';download.href=id==='matti'?'files/Matti-P-spartiti.zip':'files/Buster-Keaton-Blues-completo.pdf';download.textContent=id==='matti'?'Scarica tutti gli spartiti di Matti P.':'Scarica tutte le parti di Buster Keaton Blues';
 }
 document.querySelectorAll('[data-song]').forEach(b=>b.addEventListener('click',()=>chooseSong(b.dataset.song)));
 chooseSong('matti');

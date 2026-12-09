@@ -79,3 +79,15 @@ main>.intro{padding:clamp(36px,7vh,90px) 6vw}
 .play:hover{background:#3b5667;transform:none}
 .play:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 @media(max-width:700px){.custom-player:not([hidden]){flex-direction:column;align-items:stretch;gap:10px}.play{width:100%;min-width:0;height:46px;padding:0 10px;font-size:15px}.timeline{width:100%;padding-top:0}}
+
+/* Always-visible horizontal score selector. */
+.score-picker{padding-top:26px}
+.score-picker-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px;color:var(--ink);font-size:15px;font-weight:500}
+.score-arrows{display:flex;gap:6px}.score-arrows button{width:36px;height:36px;background:transparent;border:1px solid #bdc5c6;border-radius:50%;color:var(--ink);cursor:pointer;font-size:20px}.score-arrows button:disabled{opacity:.25;cursor:default}
+#score-options{position:relative;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 12px;scrollbar-width:thin;scrollbar-color:#c6a575 transparent}
+#score-options button{flex:1 0 auto;white-space:nowrap;scroll-snap-align:start;border:1px solid #bdc5c6;background:transparent;border-radius:8px;padding:15px 20px;min-height:50px;color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background .22s,color .22s,border-color .22s,transform .22s}
+#score-options button:hover{background:#263d4c0c;transform:translateY(-2px)}
+#score-options button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+#current-score{font-size:15px;font-weight:500;color:var(--ink)}
+@media(max-width:700px){.score-picker{padding-top:20px}#score-options button{flex:0 0 auto;padding:13px 17px;font-size:14px}.reader-bar{padding-top:14px}#current-score{font-size:14px}}
+@media(prefers-reduced-motion:reduce){#score-options button{transition:none}}
