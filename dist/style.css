@@ -57,3 +57,14 @@ main>.intro{padding:clamp(36px,7vh,90px) 6vw}
 .intro .dedication{font-size:clamp(14px,1vw,17px);line-height:1.6;max-width:400px;margin:30px 0 0;padding-top:20px;border-top:1px solid #c6a57566;color:#d7e0e3;text-wrap:pretty}
 #welcome-dialog{background:#f3f0e9}.listening{background:#f3f0e9f5}#score-pages{background:#e2e4e1}.reader-tools button:hover{background:#e0e5e5}
 @media(max-width:700px){main>.intro{padding:48px 26px;align-items:center}.intro>div{width:100%;max-width:440px}.intro .portrait{width:100%;right:-26%;object-position:50% 50%}.intro:before{background:linear-gradient(90deg,#263d4cf5 8%,#263d4cc9 47%,#263d4c44)}.intro .eyebrow{font-size:10px;margin-bottom:36px}.intro h1{font-size:clamp(110px,26vw,170px);margin-bottom:28px}.intro .composition-type{font-size:21px;max-width:290px;margin-bottom:14px}.intro .author{font-size:16px;max-width:290px}.intro .dedication{font-size:14px;max-width:270px;margin-top:26px;padding-top:18px}}
+
+/* Concise opening note. */
+#welcome-dialog{width:min(660px,calc(100% - 32px));border-radius:16px;box-shadow:0 24px 80px #0005}
+.welcome-top{padding:24px 30px 6px;border:0}
+.welcome-top h2{font:500 24px/1.25 'DM Sans',sans-serif;letter-spacing:-.03em}
+#welcome-close{font-size:27px;color:#62717a}
+.welcome-copy{padding:0 30px;font-size:16px;line-height:1.65;color:#42515b}
+.welcome-copy p{margin:16px 0}
+.welcome-bottom{padding:8px 30px 28px}
+.welcome-bottom button{border-radius:8px;font-size:15px;padding:13px 22px}
+@media(max-width:700px){.welcome-top{padding:20px 22px 4px}.welcome-top h2{font-size:22px}.welcome-copy{padding:0 22px;font-size:15px}.welcome-bottom{padding:6px 22px 22px}}
