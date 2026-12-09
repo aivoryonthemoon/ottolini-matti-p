@@ -20,7 +20,7 @@ for p in sorted(src.rglob('*')):
   target='piano-corno' if 'CORNO' in p.name else 'piano-solo'
   subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(p),'-c:a','libmp3lame','-b:a','192k',str(assets/(target+'.mp3'))],check=True)
 with zipfile.ZipFile(files/'Matti-P-spartiti.zip','w',zipfile.ZIP_DEFLATED) as z:
- for p in sorted(files.glob('*.pdf')): z.write(p,p.name)
+ for p in sorted(files.glob('Matti Pellonpaa - *.pdf')): z.write(p,p.name)
 (out/'files.json').write_text(json.dumps(manifest,indent=2))
 subprocess.run(['python3',str(root/'render.py')],check=True)
 print('Built site with all original files')
