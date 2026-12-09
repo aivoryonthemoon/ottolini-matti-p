@@ -72,3 +72,10 @@ main>.intro{padding:clamp(36px,7vh,90px) 6vw}
 /* Full introduction with one clear entry button. */
 .welcome-top{padding-top:30px;padding-bottom:10px}
 .welcome-bottom button{display:block;width:100%;min-height:60px;padding:18px 26px;font-size:18px;font-weight:500}
+
+/* Explicit audio actions, with stable button width in both states. */
+.play{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:132px;min-width:132px;height:48px;padding:0 18px;border-radius:8px;font-size:16px;font-weight:500;box-shadow:none}
+.play svg{width:20px;height:20px;flex-shrink:0}
+.play:hover{background:#3b5667;transform:none}
+.play:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+@media(max-width:700px){.custom-player:not([hidden]){flex-direction:column;align-items:stretch;gap:10px}.play{width:100%;min-width:0;height:46px;padding:0 10px;font-size:15px}.timeline{width:100%;padding-top:0}}

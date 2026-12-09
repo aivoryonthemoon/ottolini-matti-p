@@ -9,8 +9,8 @@ tracks.forEach(track=>{
   const player=card.querySelector('.custom-player'),button=player.querySelector('.play'),range=player.querySelector('input'),elapsed=player.querySelector('.elapsed');
   const update=()=>{range.value=track.currentTime;elapsed.textContent=format(track.currentTime);range.style.setProperty('--progress',`${track.currentTime/(track.duration||344)*100}%`);range.setAttribute('aria-valuetext',format(track.currentTime))};
   button.addEventListener('click',async()=>{if(track.paused){const other=tracks.find(t=>t!==track&&!t.paused);if(other){track.currentTime=other.currentTime;other.pause()}try{await track.play()}catch{player.hidden=true;if(card===mainCard){track.hidden=false;track.controls=true}else{const error=document.createElement('p');error.textContent='Audio non disponibile. Riprova dalla pagina principale.';card.append(error)}}}else track.pause()});
-  track.addEventListener('play',()=>{button.innerHTML=pauseIcon;button.setAttribute('aria-label',`Pausa ${title}`)});
-  track.addEventListener('pause',()=>{button.innerHTML=playIcon;button.setAttribute('aria-label',`Riproduci ${title}`)});
+  track.addEventListener('play',()=>{button.innerHTML=pauseIcon+'<span>Pausa</span>';button.setAttribute('aria-label',`Pausa ${title}`)});
+  track.addEventListener('pause',()=>{button.innerHTML=playIcon+'<span>Ascolta</span>';button.setAttribute('aria-label',`Ascolta ${title}`)});
   track.addEventListener('timeupdate',update);
   const metadata=()=>{if(Number.isFinite(track.duration)){range.max=track.duration;player.querySelector('.times span:last-child').textContent=format(track.duration)}};
   track.addEventListener('loadedmetadata',metadata);metadata();
