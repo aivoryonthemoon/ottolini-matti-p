@@ -37,7 +37,7 @@ select.addEventListener('change',()=>showScore(Number(select.value)));
 document.querySelector('#zoom-in').addEventListener('click',()=>setZoom(15));
 document.querySelector('#zoom-out').addEventListener('click',()=>setZoom(-15));
 const songs={
- matti:{title:'Matti <em>P.</em>',dedication:'Dedicato a Matti Pellonpää',author:'Musica di Mauro Ottolini',note:''},
+ matti:{title:'Matti <em>P.</em>',dedication:'Dedicato all’attore finlandese Matti Pellonpää',author:'Musica di Mauro Ottolini',note:''},
  buster:{title:'Buster<br><em>Keaton Blues</em>',dedication:'Dedicato al Gomalan Brass Quintet',author:'Mauro Ottolini · Stefano Caniato',note:'Quintetto d’ottoni · Tromba 1, tromba 2, corno in Fa, trombone e tuba.'},
  noche:{title:'Noche<br><em>de Rumba</em>',dedication:'Per quintetto d’ottoni',author:'Musica di Mauro Ottolini',note:'Parte disponibile: corno in Fa · 2 pagine.'}
 };
@@ -46,7 +46,7 @@ function resetVideo(){video.replaceChildren();const button=document.createElemen
 function chooseSong(id){
  tracks.forEach(t=>t.pause());resetVideo();const song=songs[id];
  document.querySelector('h1').innerHTML=song.title;document.querySelector('h1').classList.toggle('long-title',id!=='matti');
- document.querySelector('.dedication').textContent=song.dedication;document.querySelector('.author').textContent=song.author;
+ const type=document.querySelector('.composition-type');type.textContent=id==='matti'?'Concerto per strumento solista e pianoforte':'Per quintetto di ottoni';document.querySelector('.dedication').textContent=song.dedication;document.querySelector('.author').textContent=song.author;
  document.querySelector('#ascolta').hidden=id!=='matti';document.querySelector('#track-credit').hidden=id!=='matti';document.querySelector('#video-listening').hidden=id!=='buster';
  const note=document.querySelector('#song-note');note.textContent=song.note;note.hidden=!song.note;
  document.querySelectorAll('[data-song]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.song===id)));
@@ -55,3 +55,12 @@ function chooseSong(id){
 }
 document.querySelectorAll('[data-song]').forEach(b=>b.addEventListener('click',()=>chooseSong(b.dataset.song)));
 chooseSong('matti');
+
+const welcomeDialog=document.querySelector('#welcome-dialog');
+function openWelcome(){welcomeDialog.showModal();document.body.classList.add('welcome-open');document.querySelector('#welcome-title').focus({preventScroll:true})}
+function closeWelcome(){welcomeDialog.close()}
+document.querySelector('#welcome-close').addEventListener('click',closeWelcome);
+document.querySelector('#welcome-enter').addEventListener('click',closeWelcome);
+document.querySelector('#welcome-reopen').addEventListener('click',openWelcome);
+welcomeDialog.addEventListener('close',()=>document.body.classList.remove('welcome-open'));
+openWelcome();
