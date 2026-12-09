@@ -46,7 +46,7 @@ function resetVideo(){video.replaceChildren();const button=document.createElemen
 function chooseSong(id){
  tracks.forEach(t=>t.pause());resetVideo();const song=songs[id];
  document.querySelector('h1').innerHTML=song.title;document.querySelector('h1').classList.toggle('long-title',id!=='matti');
- const type=document.querySelector('.composition-type');type.textContent=id==='matti'?'Concerto per strumento solista e pianoforte':'Per quintetto di ottoni';document.querySelector('.dedication').textContent=song.dedication;document.querySelector('.author').textContent=song.author;
+ const type=document.querySelector('.composition-type');type.innerHTML=id==='matti'?'<span class="composition-label">Concerto</span> <span class="composition-detail">per strumento solista<br>e pianoforte</span>':'Per quintetto di ottoni';document.querySelector('.dedication').textContent=song.dedication;document.querySelector('.author').innerHTML=id==='buster'?song.author:'<span class="author-label">Musica di</span> <span class="author-name">Mauro Ottolini</span>';
  document.querySelector('#ascolta').hidden=id!=='matti';document.querySelector('#track-credit').hidden=id!=='matti';document.querySelector('#video-listening').hidden=id!=='buster';
  const note=document.querySelector('#song-note');note.textContent=song.note;note.hidden=!song.note;
  document.querySelectorAll('[data-song]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.song===id)));
