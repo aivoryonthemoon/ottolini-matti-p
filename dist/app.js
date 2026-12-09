@@ -68,6 +68,5 @@ const welcomeDialog=document.querySelector('#welcome-dialog');
 function openWelcome(){welcomeDialog.showModal();document.body.classList.add('welcome-open');document.querySelector('#welcome-title').focus({preventScroll:true})}
 function closeWelcome(){welcomeDialog.close()}
 document.querySelector('#welcome-enter').addEventListener('click',closeWelcome);
-document.querySelector('#welcome-reopen').addEventListener('click',openWelcome);
 welcomeDialog.addEventListener('close',()=>document.body.classList.remove('welcome-open'));
 openWelcome();
