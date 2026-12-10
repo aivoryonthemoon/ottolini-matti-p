@@ -46,7 +46,7 @@ document.querySelector('#zoom-in').addEventListener('click',()=>setZoom(15));
 document.querySelector('#zoom-out').addEventListener('click',()=>setZoom(-15));
 const songs={
  matti:{title:'Matti <em>P.</em>',dedication:'Dedicato all’attore finlandese Matti Pellonpää',author:'Musica di Mauro Ottolini',note:''},
- buster:{title:'Buster<br><em>Keaton Blues</em>',dedication:'Dedicato al Gomalan Brass Quintet',author:'Mauro Ottolini · Stefano Caniato',note:'Quintetto d’ottoni · Tromba 1, tromba 2, corno in Fa, trombone e tuba.'},
+ buster:{title:'Buster<br><em>Keaton Blues</em>',dedication:'Dedicato al Gomalan Brass Quintet',author:'Musica di Mauro Ottolini',note:'Quintetto d’ottoni · Tromba 1, tromba 2, corno in Fa, trombone e tuba.'},
  noche:{title:'Noche<br><em>de Rumba</em>',dedication:'Per quintetto d’ottoni',author:'Musica di Mauro Ottolini',note:'Parte disponibile: corno in Fa · 2 pagine.'}
 };
 const video=document.querySelector('#video-frame');
@@ -65,7 +65,7 @@ document.querySelectorAll('[data-song]').forEach(b=>b.addEventListener('click',(
 chooseSong('matti');
 
 const welcomeDialog=document.querySelector('#welcome-dialog');
-function openWelcome(){welcomeDialog.showModal();document.body.classList.add('welcome-open');document.querySelector('#welcome-title').focus({preventScroll:true})}
+function openWelcome(){welcomeDialog.showModal();document.body.classList.add('welcome-open');welcomeDialog.focus({preventScroll:true})}
 function closeWelcome(){welcomeDialog.close()}
 document.querySelector('#welcome-enter').addEventListener('click',closeWelcome);
 welcomeDialog.addEventListener('close',()=>document.body.classList.remove('welcome-open'));

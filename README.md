@@ -26,7 +26,7 @@ Lo spartito scorre manualmente. Nessuna sincronizzazione automatica o evidenziaz
 
 ## Repertorio aggiunto
 
-- Buster Keaton Blues: PDF originale di 15 pagine e cinque parti separate, con ascolto YouTube indicato da Mauro. Crediti riportati sul PDF: Mauro Ottolini e Stefano Caniato.
+- Buster Keaton Blues: PDF di 15 pagine e cinque parti separate, con ascolto YouTube indicato da Mauro. Credito pubblicato: Mauro Ottolini.
 - Noche de Rumba: parte di corno in Fa, due pagine.
 - Presentazione di Mauro e crediti della registrazione di Matti P.: Giulio Scaramella al pianoforte, Nilo Caracristi al corno in Fa.
 

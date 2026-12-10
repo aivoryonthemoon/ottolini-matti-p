@@ -91,3 +91,5 @@ main>.intro{padding:clamp(36px,7vh,90px) 6vw}
 #current-score{font-size:15px;font-weight:500;color:var(--ink)}
 @media(max-width:700px){.score-picker{padding-top:20px}#score-options button{flex:0 0 auto;padding:13px 17px;font-size:14px}.reader-bar{padding-top:14px}#current-score{font-size:14px}}
 @media(prefers-reduced-motion:reduce){#score-options button{transition:none}}
+
+#welcome-dialog .welcome-copy{padding-top:18px}
