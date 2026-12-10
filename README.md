@@ -32,3 +32,5 @@ Lo spartito scorre manualmente. Nessuna sincronizzazione automatica o evidenziaz
 
 `prepare_repertoire.py` rigenera le nuove anteprime e `repertoire.json` usando PyMuPDF. Gli originali sono già in `dist/files`; i percorsi Desktop sono solo un fallback per la prima importazione. Poi eseguire `python3 render.py`.
 Il logo Marco Pierobon non è incluso, come richiesto.
+
+- LISA: PDF completo di 11 pagine e parti di flugelhorn, tromba, corno, trombone e tuba.

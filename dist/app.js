@@ -45,6 +45,7 @@ function showScore(index){
 document.querySelector('#zoom-in').addEventListener('click',()=>setZoom(15));
 document.querySelector('#zoom-out').addEventListener('click',()=>setZoom(-15));
 const songs={
+ lisa:{title:'LISA',dedication:'',author:'Musica di Mauro Ottolini',note:'Quintetto d’ottoni · Flugelhorn, tromba in Si♭, corno in Fa, trombone e tuba.'},
  matti:{title:'Matti <em>P.</em>',dedication:'Dedicato all’attore finlandese Matti Pellonpää',author:'Musica di Mauro Ottolini',note:''},
  buster:{title:'Buster<br><em>Keaton Blues</em>',dedication:'Dedicato al Gomalan Brass Quintet',author:'Musica di Mauro Ottolini',note:'Quintetto d’ottoni · Tromba 1, tromba 2, corno in Fa, trombone e tuba.'},
  noche:{title:'Noche<br><em>de Rumba</em>',dedication:'Per quintetto d’ottoni',author:'Musica di Mauro Ottolini',note:'Quintetto d’ottoni · Tromba 1, tromba 2, corno in Fa, trombone e tuba.'}
@@ -54,13 +55,13 @@ function resetVideo(){video.replaceChildren();const button=document.createElemen
 function chooseSong(id){
  tracks.forEach(t=>t.pause());resetVideo();const song=songs[id];
  const coverCopy=document.querySelector('.intro>div');coverCopy.classList.remove('song-enter');void coverCopy.offsetWidth;coverCopy.classList.add('song-enter');
- document.querySelector('h1').innerHTML=song.title;document.querySelector('h1').classList.toggle('long-title',id!=='matti');
- const type=document.querySelector('.composition-type');type.innerHTML=id==='matti'?'<span class="composition-label">Concerto</span> <span class="composition-detail">per strumento solista e pianoforte</span>':'Per quintetto di ottoni';document.querySelector('.dedication').textContent=song.dedication;document.querySelector('.author').innerHTML=id==='buster'?song.author:'<span class="author-label">Musica di</span> <span class="author-name">Mauro Ottolini</span>';
+ document.querySelector('h1').innerHTML=song.title;document.querySelector('h1').classList.toggle('long-title',id!=='matti'&&id!=='lisa');
+ const type=document.querySelector('.composition-type');type.innerHTML=id==='matti'?'<span class="composition-label">Concerto</span> <span class="composition-detail">per strumento solista e pianoforte</span>':'Per quintetto di ottoni';document.querySelector('.dedication').textContent=song.dedication;document.querySelector('.dedication').hidden=!song.dedication;document.querySelector('.author').innerHTML=id==='buster'?song.author:'<span class="author-label">Musica di</span> <span class="author-name">Mauro Ottolini</span>';
  document.querySelector('#ascolta').hidden=id!=='matti';document.querySelector('#track-credit').hidden=id!=='matti';document.querySelector('#video-listening').hidden=id!=='buster';
  const note=document.querySelector('#song-note');note.textContent=song.note;note.hidden=!song.note;
  document.querySelectorAll('[data-song]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.song===id)));
  scoreOptions.replaceChildren();scores.forEach((score,i)=>{if(score.song!==id)return;const button=document.createElement('button');button.type='button';button.dataset.score=i;button.textContent=score.title;button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>{showScore(i);const left=button.offsetLeft-(scoreOptions.clientWidth-button.offsetWidth)/2;scoreOptions.scrollTo({left,behavior:reducedMotion.matches?'instant':'smooth'})});scoreOptions.append(button)});
- scoreOptions.scrollLeft=0;updateScoreArrows();showScore(scores.findIndex(score=>score.song===id));const download=document.querySelector('.all-download');download.hidden=false;download.href=id==='matti'?'files/Matti-P-spartiti.zip':id==='buster'?'files/Buster-Keaton-Blues-completo.pdf':'files/Noche-de-Rumba-completo.pdf';download.textContent=id==='matti'?'Scarica tutti gli spartiti di Matti P.':id==='buster'?'Scarica tutte le parti di Buster Keaton Blues':'Scarica tutte le parti di Noche de Rumba';
+ scoreOptions.scrollLeft=0;updateScoreArrows();showScore(scores.findIndex(score=>score.song===id));const download=document.querySelector('.all-download');download.hidden=false;download.href=id==='matti'?'files/Matti-P-spartiti.zip':id==='buster'?'files/Buster-Keaton-Blues-completo.pdf':id==='noche'?'files/Noche-de-Rumba-completo.pdf':'files/LISA-completo.pdf';download.textContent=id==='matti'?'Scarica tutti gli spartiti di Matti P.':id==='buster'?'Scarica tutte le parti di Buster Keaton Blues':id==='noche'?'Scarica tutte le parti di Noche de Rumba':'Scarica tutte le parti di LISA';
 }
 document.querySelectorAll('[data-song]').forEach(b=>b.addEventListener('click',()=>chooseSong(b.dataset.song)));
 chooseSong('matti');

@@ -29,5 +29,15 @@ for title,slug,indices in [('Tromba 1','tromba-1',[0,1]),('Tromba 2','tromba-2',
  for index in indices:part.insert_pdf(source,from_page=index,to_page=index)
  part.save(path)
  entry(title,path,'noche-'+slug,'noche')
+lisa=F/'LISA-completo.pdf'
+entry('Tutte le parti',lisa,'lisa-completo','lisa')
+source=fitz.open(lisa)
+for title,slug,indices in [('Flugelhorn','flugelhorn',[0,1]),('Tromba in Si bemolle','tromba',[2,3]),('Corno in Fa','corno',[4,5]),('Trombone','trombone',[6,7]),('Tuba','tuba',[8,9,10])]:
+ path=F/f'LISA-{slug}.pdf'
+ if not path.exists():
+  part=fitz.open()
+  for index in indices:part.insert_pdf(source,from_page=index,to_page=index)
+  part.save(path)
+ entry(title,path,'lisa-'+slug,'lisa')
 (R/'repertoire.json').write_text(json.dumps(entries,ensure_ascii=False,indent=2))
 print('Prepared Buster: complete PDF + five parts; Noche: complete PDF + five parts.')

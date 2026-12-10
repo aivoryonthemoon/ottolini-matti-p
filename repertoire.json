@@ -134,5 +134,69 @@
       "assets/pages/noche-tuba/page-03.jpg"
     ],
     "song": "noche"
+  },
+  {
+    "title": "Tutte le parti",
+    "pdf": "files/LISA-completo.pdf",
+    "pages": [
+      "assets/pages/lisa-completo/page-01.jpg",
+      "assets/pages/lisa-completo/page-02.jpg",
+      "assets/pages/lisa-completo/page-03.jpg",
+      "assets/pages/lisa-completo/page-04.jpg",
+      "assets/pages/lisa-completo/page-05.jpg",
+      "assets/pages/lisa-completo/page-06.jpg",
+      "assets/pages/lisa-completo/page-07.jpg",
+      "assets/pages/lisa-completo/page-08.jpg",
+      "assets/pages/lisa-completo/page-09.jpg",
+      "assets/pages/lisa-completo/page-10.jpg",
+      "assets/pages/lisa-completo/page-11.jpg"
+    ],
+    "song": "lisa"
+  },
+  {
+    "title": "Flugelhorn",
+    "pdf": "files/LISA-flugelhorn.pdf",
+    "pages": [
+      "assets/pages/lisa-flugelhorn/page-01.jpg",
+      "assets/pages/lisa-flugelhorn/page-02.jpg"
+    ],
+    "song": "lisa"
+  },
+  {
+    "title": "Tromba in Si bemolle",
+    "pdf": "files/LISA-tromba.pdf",
+    "pages": [
+      "assets/pages/lisa-tromba/page-01.jpg",
+      "assets/pages/lisa-tromba/page-02.jpg"
+    ],
+    "song": "lisa"
+  },
+  {
+    "title": "Corno in Fa",
+    "pdf": "files/LISA-corno.pdf",
+    "pages": [
+      "assets/pages/lisa-corno/page-01.jpg",
+      "assets/pages/lisa-corno/page-02.jpg"
+    ],
+    "song": "lisa"
+  },
+  {
+    "title": "Trombone",
+    "pdf": "files/LISA-trombone.pdf",
+    "pages": [
+      "assets/pages/lisa-trombone/page-01.jpg",
+      "assets/pages/lisa-trombone/page-02.jpg"
+    ],
+    "song": "lisa"
+  },
+  {
+    "title": "Tuba",
+    "pdf": "files/LISA-tuba.pdf",
+    "pages": [
+      "assets/pages/lisa-tuba/page-01.jpg",
+      "assets/pages/lisa-tuba/page-02.jpg",
+      "assets/pages/lisa-tuba/page-03.jpg"
+    ],
+    "song": "lisa"
   }
 ]
