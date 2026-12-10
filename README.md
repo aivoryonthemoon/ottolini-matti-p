@@ -27,7 +27,7 @@ Lo spartito scorre manualmente. Nessuna sincronizzazione automatica o evidenziaz
 ## Repertorio aggiunto
 
 - Buster Keaton Blues: PDF di 15 pagine e cinque parti separate, con ascolto YouTube indicato da Mauro. Credito pubblicato: Mauro Ottolini.
-- Noche de Rumba: parte di corno in Fa, due pagine.
+- Noche de Rumba: PDF corretto completo di 11 pagine e cinque parti separate; nella parte singola della tuba le pagine seguono la numerazione 1, 2, 3.
 - Presentazione di Mauro e crediti della registrazione di Matti P.: Giulio Scaramella al pianoforte, Nilo Caracristi al corno in Fa.
 
 `prepare_repertoire.py` rigenera le nuove anteprime e `repertoire.json` usando PyMuPDF. Gli originali sono già in `dist/files`; i percorsi Desktop sono solo un fallback per la prima importazione. Poi eseguire `python3 render.py`.
