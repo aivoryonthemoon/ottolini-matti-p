@@ -115,3 +115,8 @@ main>.intro{padding-top:max(205px,19vh)}
 @media(max-width:850px) and (min-width:701px){.intro>.repertoire{grid-template-columns:1fr 155px 1fr;gap:8px;padding:14px}.intro>.repertoire button{padding:12px}.repertoire-more{gap:8px}.song-name{font-size:14px}}
 @media(max-width:700px){.intro>.repertoire{top:16px;width:calc(100% - 28px);grid-template-columns:1.2fr 1.2fr .8fr;gap:8px;padding:12px;border-radius:16px}.repertoire-label{font-size:12px;margin-bottom:3px}.repertoire-label span{font-size:10px}.intro>.repertoire button{padding:12px 10px;min-height:82px;gap:10px}.intro>.repertoire button[data-song="matti"]{grid-column:1/-1;grid-row:2;min-height:62px;flex-direction:row;align-items:center;justify-content:space-between}.intro>.repertoire button[data-song="matti"] .song-name{font-size:27px}.intro>.repertoire>button[data-song="buster"]{grid-column:1;grid-row:3}.repertoire-more{display:contents}.repertoire-more button{grid-row:3}.song-name{font-size:13px}.song-action{font-size:10px}.intro>.repertoire button[data-song="matti"] .song-action{gap:12px}main>.intro{padding-top:260px}.intro .eyebrow{margin-bottom:26px}}
 @media(prefers-reduced-motion:reduce){.intro>.repertoire button,.song-action>span{transition:none}.intro>div.song-enter{animation:none}}
+
+/* Matti P. leads the repertoire, on desktop and mobile. */
+.intro>.repertoire{grid-template-columns:210px 1fr 1fr}
+@media(max-width:850px) and (min-width:701px){.intro>.repertoire{grid-template-columns:155px 1fr 1fr}}
+@media(max-width:700px){.intro>.repertoire{grid-template-columns:1.2fr 1.2fr .8fr}}
