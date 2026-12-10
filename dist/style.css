@@ -94,11 +94,15 @@ main>.intro{padding:clamp(36px,7vh,90px) 6vw}
 
 #welcome-dialog .welcome-copy{padding-top:18px}
 
-/* Song navigation sits at the top of the cover. */
-.intro>.repertoire{position:absolute;top:24px;left:50%;transform:translateX(-50%);z-index:4;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:6px;width:max-content;max-width:calc(100% - 32px);padding:6px;margin:0;border:1px solid #ffffff26;border-radius:12px;background:#1a303ed9;backdrop-filter:blur(16px)}
-.intro>.repertoire button{white-space:nowrap;border:0;border-radius:7px;background:transparent;color:#f5f2e8;font-size:14px;font-weight:500;padding:12px 20px;transition:background .2s,color .2s}
-.intro>.repertoire button:hover{background:#ffffff16}
-.intro>.repertoire button[aria-pressed="true"]{background:var(--orange);color:#182d39}
-main>.intro{padding-top:max(110px,10vh)}
-@media(max-width:700px){.intro>.repertoire{top:18px;gap:2px;max-width:calc(100% - 24px);padding:4px}.intro>.repertoire button{font-size:12px;padding:11px 10px}main>.intro{padding-top:106px}}
-@media(prefers-reduced-motion:reduce){.intro>.repertoire button{transition:none}}
+/* Original outlined navigation, with Matti P. as the central anchor. */
+.intro>.repertoire{position:absolute;top:24px;left:50%;transform:translateX(-50%);z-index:4;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:12px;width:max-content;max-width:calc(100% - 32px);padding:0;margin:0;background:none;border:0}
+.intro>.repertoire button{white-space:nowrap;border:1px solid #f5f2e870;border-radius:3px;background:#263d4c30;color:#f5f2e8;font-size:14px;font-weight:500;padding:12px 20px;transition:background .25s,color .25s,border-color .25s,transform .25s,box-shadow .25s}
+.intro>.repertoire button[data-song="matti"]{font-size:22px;padding:15px 28px}
+.intro>.repertoire button:hover{background:#f5f2e81a;border-color:#f5f2e8;transform:translateY(-3px)}
+.intro>.repertoire button[aria-pressed="true"]{background:#f3f0e9;color:var(--ink);border-color:#f3f0e9;box-shadow:0 6px 24px #13232e22}
+.intro>.repertoire button:active{transform:translateY(0)}
+main>.intro{padding-top:max(120px,11vh)}
+.intro>div.song-enter{animation:song-enter .45s ease-out both}
+@keyframes song-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.intro>.repertoire{top:18px;gap:6px;max-width:calc(100% - 24px)}.intro>.repertoire button{font-size:10px;padding:11px 8px}.intro>.repertoire button[data-song="matti"]{font-size:18px;padding:13px 15px}main>.intro{padding-top:110px}}
+@media(prefers-reduced-motion:reduce){.intro>.repertoire button{transition:none}.intro>div.song-enter{animation:none}}
