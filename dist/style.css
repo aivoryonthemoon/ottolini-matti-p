@@ -93,3 +93,12 @@ main>.intro{padding:clamp(36px,7vh,90px) 6vw}
 @media(prefers-reduced-motion:reduce){#score-options button{transition:none}}
 
 #welcome-dialog .welcome-copy{padding-top:18px}
+
+/* Song navigation sits at the top of the cover. */
+.intro>.repertoire{position:absolute;top:24px;left:50%;transform:translateX(-50%);z-index:4;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:6px;width:max-content;max-width:calc(100% - 32px);padding:6px;margin:0;border:1px solid #ffffff26;border-radius:12px;background:#1a303ed9;backdrop-filter:blur(16px)}
+.intro>.repertoire button{white-space:nowrap;border:0;border-radius:7px;background:transparent;color:#f5f2e8;font-size:14px;font-weight:500;padding:12px 20px;transition:background .2s,color .2s}
+.intro>.repertoire button:hover{background:#ffffff16}
+.intro>.repertoire button[aria-pressed="true"]{background:var(--orange);color:#182d39}
+main>.intro{padding-top:max(110px,10vh)}
+@media(max-width:700px){.intro>.repertoire{top:18px;gap:2px;max-width:calc(100% - 24px);padding:4px}.intro>.repertoire button{font-size:12px;padding:11px 10px}main>.intro{padding-top:106px}}
+@media(prefers-reduced-motion:reduce){.intro>.repertoire button{transition:none}}
