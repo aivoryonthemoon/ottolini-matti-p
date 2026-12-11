@@ -134,3 +134,12 @@ body.privacy-open{overflow:hidden}
 .privacy-lead,.privacy-updated{font-size:13px;color:#62717a}
 #privacy-close{display:block;width:100%;margin-top:24px;padding:15px 20px;border:0;border-radius:8px;background:var(--ink);color:white;font:500 16px 'DM Sans',sans-serif;cursor:pointer}
 @media(max-width:700px){.privacy-content{padding:25px 22px}#privacy-open{margin-bottom:20px}}
+
+/* Selected score and full collection downloads, side by side. */
+.reader-bar{flex-wrap:wrap;align-items:center}
+.reader-tools{flex-wrap:wrap;min-width:0;max-width:100%}
+.score-downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:760px}
+.reader-tools .score-downloads a{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.4;padding:12px 18px;min-height:48px;width:auto;margin:0;text-decoration:none;border-radius:6px;overflow-wrap:anywhere}
+.reader-tools .score-downloads .all-download{background:transparent;color:var(--ink);border:1px solid #aeb8b9}
+.reader-tools .score-downloads .all-download:hover{background:#263d4c0c}
+@media(max-width:700px){.reader-tools{width:100%}.score-downloads{width:100%;margin-top:5px}.reader-tools .score-downloads a{padding:12px 10px;font-size:13px}}

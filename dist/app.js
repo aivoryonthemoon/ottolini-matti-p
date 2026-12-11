@@ -38,7 +38,7 @@ function showScore(index){
  scoreOptions.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.score)===index)));
  document.querySelector('#current-score').textContent=score.title;pages.replaceChildren();
  score.pages.forEach((src,i)=>{const figure=document.createElement('figure');figure.className='reader-page';const img=document.createElement('img');img.src=src;img.alt=`${score.title}, pagina ${i+1} di ${score.pages.length}`;img.loading=i===0?'eager':'lazy';img.width=1273;img.height=1800;const caption=document.createElement('figcaption');caption.textContent=`${i+1} / ${score.pages.length}`;const sheet=document.createElement('div');sheet.className='score-sheet';sheet.append(img);figure.append(sheet,caption);pages.append(figure)});
- document.querySelector('#reader-download').href=score.pdf;
+ const singleDownload=document.querySelector('#reader-download');singleDownload.href=score.pdf;singleDownload.textContent=score.title==='Partitura completa'?'Scarica partitura completa':score.title==='Tutte le parti'?'Scarica tutte le parti':'Scarica spartito '+score.title.charAt(0).toLowerCase()+score.title.slice(1);
  readerZoom=100;setZoom(0);pages.scrollTop=0;pages.scrollLeft=0;
 }
 
