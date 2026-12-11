@@ -72,3 +72,8 @@ function closeWelcome(){welcomeDialog.close()}
 document.querySelector('#welcome-enter').addEventListener('click',closeWelcome);
 welcomeDialog.addEventListener('close',()=>document.body.classList.remove('welcome-open'));
 openWelcome();
+
+const privacyDialog=document.querySelector('#privacy-dialog');
+document.querySelector('#privacy-open').addEventListener('click',()=>{privacyDialog.showModal();document.body.classList.add('privacy-open');document.querySelector('#privacy-title').focus({preventScroll:true})});
+document.querySelector('#privacy-close').addEventListener('click',()=>privacyDialog.close());
+privacyDialog.addEventListener('close',()=>document.body.classList.remove('privacy-open'));

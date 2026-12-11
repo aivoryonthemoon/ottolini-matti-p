@@ -120,3 +120,17 @@ main>.intro{padding-top:max(205px,19vh)}
 .intro>.repertoire{grid-template-columns:210px 1fr 1fr}
 @media(max-width:850px) and (min-width:701px){.intro>.repertoire{grid-template-columns:155px 1fr 1fr}}
 @media(max-width:700px){.intro>.repertoire{grid-template-columns:1.2fr 1.2fr .8fr}}
+
+/* Privacy information, available from the footer. */
+#privacy-open{border:1px solid #aeb8b9;border-radius:8px;background:transparent;color:var(--ink);font:500 15px 'DM Sans',sans-serif;padding:14px 22px;cursor:pointer;white-space:nowrap}
+#privacy-open:hover{background:#263d4c0c}
+body.privacy-open{overflow:hidden}
+#privacy-dialog{width:min(720px,calc(100% - 32px));max-height:88dvh;border:0;border-radius:16px;padding:0;background:var(--paper);color:#354953;box-shadow:0 24px 80px #0005}
+#privacy-dialog::backdrop{background:#14232ec9;backdrop-filter:blur(8px)}
+.privacy-content{padding:30px 34px;font-size:15px;line-height:1.65}
+.privacy-content h2{font-size:27px;font-weight:500;line-height:1.2;color:var(--ink);margin:0 0 8px}
+.privacy-content h3{font-size:16px;font-weight:600;color:var(--ink);margin:25px 0 8px}
+.privacy-content p{margin:10px 0}.privacy-content a{text-decoration:underline;text-underline-offset:3px}
+.privacy-lead,.privacy-updated{font-size:13px;color:#62717a}
+#privacy-close{display:block;width:100%;margin-top:24px;padding:15px 20px;border:0;border-radius:8px;background:var(--ink);color:white;font:500 16px 'DM Sans',sans-serif;cursor:pointer}
+@media(max-width:700px){.privacy-content{padding:25px 22px}#privacy-open{margin-bottom:20px}}
