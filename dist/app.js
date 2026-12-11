@@ -31,7 +31,7 @@ function updateScoreArrows(){document.querySelector('#scores-prev').disabled=sco
 scoreOptions.addEventListener('scroll',updateScoreArrows,{passive:true});
 new ResizeObserver(updateScoreArrows).observe(scoreOptions);
 let readerZoom=100,opener;
-const setZoom=delta=>{readerZoom=Math.max(70,Math.min(180,readerZoom+delta));pages.style.setProperty('--score-width',`${readerZoom}%`);pages.style.setProperty('--zoom-factor',readerZoom/100);document.querySelector('#zoom-out').disabled=readerZoom===70;document.querySelector('#zoom-in').disabled=readerZoom===180};
+const setZoom=delta=>{const maxZoom=window.matchMedia('(max-width:700px)').matches?300:180;readerZoom=Math.max(70,Math.min(maxZoom,readerZoom+delta));pages.style.setProperty('--score-width',`${readerZoom}%`);pages.style.setProperty('--zoom-factor',readerZoom/100);document.querySelector('#zoom-out').disabled=readerZoom===70;document.querySelector('#zoom-in').disabled=readerZoom===maxZoom};
 
 function showScore(index){
  const score=scores[index];if(!score)return;
