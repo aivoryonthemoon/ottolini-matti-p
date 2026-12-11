@@ -196,3 +196,6 @@ html{-webkit-text-size-adjust:100%}
 }
 @media(max-width:700px) and (max-height:500px){.listening{position:static}}
 @media(hover:none){.intro>.repertoire button:hover,#score-options button:hover,.play:hover{transform:none}}
+
+.listening.single-track{grid-template-columns:minmax(0,1fr)}
+#buster-credit a{text-decoration:underline;text-underline-offset:3px}

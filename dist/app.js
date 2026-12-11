@@ -8,7 +8,7 @@ tracks.forEach(track=>{
  for(const card of [mainCard]){
   const player=card.querySelector('.custom-player'),button=player.querySelector('.play'),range=player.querySelector('input'),elapsed=player.querySelector('.elapsed');
   const update=()=>{range.value=track.currentTime;elapsed.textContent=format(track.currentTime);range.style.setProperty('--progress',`${track.currentTime/(track.duration||344)*100}%`);range.setAttribute('aria-valuetext',format(track.currentTime))};
-  button.addEventListener('click',async()=>{if(track.paused){const other=tracks.find(t=>t!==track&&!t.paused);if(other){track.currentTime=other.currentTime;other.pause()}try{await track.play()}catch{player.hidden=true;if(card===mainCard){track.hidden=false;track.controls=true}else{const error=document.createElement('p');error.textContent='Audio non disponibile. Riprova dalla pagina principale.';card.append(error)}}}else track.pause()});
+  button.addEventListener('click',async()=>{if(track.paused){const other=tracks.find(t=>t!==track&&!t.paused);if(other){if(track.closest('#ascolta')&&other.closest('#ascolta'))track.currentTime=other.currentTime;other.pause()}try{await track.play()}catch{player.hidden=true;if(card===mainCard){track.hidden=false;track.controls=true}else{const error=document.createElement('p');error.textContent='Audio non disponibile. Riprova dalla pagina principale.';card.append(error)}}}else track.pause()});
   track.addEventListener('play',()=>{button.innerHTML=pauseIcon+'<span>Pausa</span>';button.setAttribute('aria-label',`Pausa ${title}`)});
   track.addEventListener('pause',()=>{button.innerHTML=playIcon+'<span>Ascolta</span>';button.setAttribute('aria-label',`Ascolta ${title}`)});
   track.addEventListener('timeupdate',update);
@@ -50,14 +50,12 @@ const songs={
  buster:{title:'Buster<br><em>Keaton Blues</em>',dedication:'Dedicato al Gomalan Brass Quintet',author:'Musica di Mauro Ottolini',note:'Quintetto d’ottoni · Tromba 1, tromba 2, corno in Fa, trombone e tuba.'},
  noche:{title:'Noche<br><em>de Rumba</em>',dedication:'Per quintetto d’ottoni',author:'Musica di Mauro Ottolini',note:'Quintetto d’ottoni · Tromba 1, tromba 2, corno in Fa, trombone e tuba.'}
 };
-const video=document.querySelector('#video-frame');
-function resetVideo(){video.replaceChildren();const button=document.createElement('button');button.type='button';button.textContent='Riproduci il video';button.addEventListener('click',()=>{tracks.forEach(t=>t.pause());const iframe=document.createElement('iframe');iframe.src='https://www.youtube-nocookie.com/embed/bQ_vUzxADrA?autoplay=1';iframe.title='Buster Keaton Blues — ascolto YouTube';iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';video.replaceChildren(iframe)});video.append(button)}
 function chooseSong(id){
- tracks.forEach(t=>t.pause());resetVideo();const song=songs[id];
+ tracks.forEach(t=>t.pause());const song=songs[id];
  const coverCopy=document.querySelector('.intro>div');coverCopy.classList.remove('song-enter');void coverCopy.offsetWidth;coverCopy.classList.add('song-enter');
  document.querySelector('h1').innerHTML=song.title;document.querySelector('h1').classList.toggle('long-title',id!=='matti'&&id!=='lisa');
  const type=document.querySelector('.composition-type');type.innerHTML=id==='matti'?'<span class="composition-label">Concerto</span> <span class="composition-detail">per strumento solista e pianoforte</span>':'Per quintetto di ottoni';document.querySelector('.dedication').textContent=song.dedication;document.querySelector('.dedication').hidden=!song.dedication;document.querySelector('.author').innerHTML=id==='buster'?song.author:'<span class="author-label">Musica di</span> <span class="author-name">Mauro Ottolini</span>';
- document.querySelector('#ascolta').hidden=id!=='matti';document.querySelector('#track-credit').hidden=id!=='matti';document.querySelector('#video-listening').hidden=id!=='buster';
+ document.querySelector('#ascolta').hidden=id!=='matti';document.querySelector('#track-credit').hidden=id!=='matti';document.querySelector('#buster-listening').hidden=id!=='buster';document.querySelector('#buster-credit').hidden=id!=='buster';
  const note=document.querySelector('#song-note');note.textContent=song.note;note.hidden=!song.note;
  document.querySelectorAll('[data-song]').forEach(b=>{const active=b.dataset.song===id;b.setAttribute('aria-pressed',String(active));b.querySelector('.song-action').innerHTML=active?'Selezionato <span aria-hidden="true">&#10003;</span>':'Apri brano <span aria-hidden="true">&#8594;</span>'});
  scoreOptions.replaceChildren();scores.forEach((score,i)=>{if(score.song!==id)return;const button=document.createElement('button');button.type='button';button.dataset.score=i;button.textContent=score.title;button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>{showScore(i);const left=button.offsetLeft-(scoreOptions.clientWidth-button.offsetWidth)/2;scoreOptions.scrollTo({left,behavior:reducedMotion.matches?'instant':'smooth'})});scoreOptions.append(button)});
